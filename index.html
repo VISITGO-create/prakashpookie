@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pookie Prakash - Amazing Landing Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6e45e2, #88d3ce);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #ff6b6b;
+            text-shadow: 3px 3px 0 #ffd166;
+        }
+        
+        .highlight {
+            color: #6e45e2;
+            font-weight: bold;
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .highlight:hover {
+            transform: scale(1.2) rotate(5deg);
+            color: #ff6b6b;
+        }
+        
+        .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, #ff9a8b, #ff6b6b, #ff99ac, #ff6b6b);
+            z-index: -1;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .highlight:hover::after {
+            height: 15px;
+            bottom: -10px;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .hero {
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .hero-img {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #ff6b6b, #6e45e2);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .hero-img:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .decoration {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.7;
+            z-index: 0;
+        }
+        
+        .decoration:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation: float 6s infinite;
+        }
+        
+        .decoration:nth-child(2) {
+            top: 15%;
+            right: 5%;
+            animation: float 7s infinite;
+        }
+        
+        .decoration:nth-child(3) {
+            bottom: 10%;
+            left: 10%;
+            animation: float 8s infinite;
+        }
+        
+        .decoration:nth-child(4) {
+            bottom: 15%;
+            right: 10%;
+            animation: float 9s infinite;
+        }
+        
+        .btn {
+            background: linear-gradient(90deg, #ff6b6b, #6e45e2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-item {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .tinder-preview {
+            background: linear-gradient(to right, #fd267a, #ff6036);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tinder-preview i {
+            font-size: 2rem;
+        }
+        
+        .click-instruction {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            color: #6e45e2;
+            font-weight: bold;
+            animation: blink 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        
+        @keyframes highlight {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #ff6b6b;
+            box-shadow: 0 0 10px #ff6b6b;
+            animation: explode 1s forwards;
+            opacity: 0;
+        }
+        
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(10); opacity: 0; }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .hero-img { width: 150px; height: 150px; font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decoration">✨</div>
+        <div class="decoration">🎉</div>
+        <div class="decoration">🔥</div>
+        <div class="decoration">🌟</div>
+        
+        <h1>Welcome to the World of <span class="highlight" id="pookie">Pookie Prakash</span>!</h1>
+        
+        <p class="click-instruction">(Click on Pookie Prakash to find love on Tinder!)</p>
+        
+        <div class="hero">
+            <div class="hero-img" id="pookieImage">PP</div>
+        </div>
+        
+        <p>This is the most amazing, fantastic, and absolutely incredible landing page for the one and only <span class="highlight" id="pookie2">Pookie Prakash</span>! Prepare to be amazed! 🚀</p>
+        
+        <p>Why <span class="highlight" id="pookie3">Pookie Prakash</span>? Because ordinary names are boring! We need excitement! We need fun! We need <span class="highlight" id="pookie4">Pookie Prakash</span>! 🎊</p>
+        
+        <div class="tinder-preview">
+            <i class="fas fa-heart"></i>
+            <p>Find your match! Click on Pookie Prakash to go to Tinder!</p>
+            <i class="fas fa-heart"></i>
+        </div>
+        
+        <div class="feature">
+            <div class="feature-item">
+                <h3>Super Fun</h3>
+                <p><span class="highlight">Pookie Prakash</span> brings joy everywhere!</p>
+            </div>
+            <div class="feature-item">
+                <h3>100% Awesome</h3>
+                <p>There's nothing more awesome than <span class="highlight">Pookie Prakash</span>!</p>
+            </div>
+            <div class="feature-item">
+                <h3>Always Exciting</h3>
+                <p>Life with <span class="highlight">Pookie Prakash</span> is never boring!</p>
+            </div>
+        </div>
+        
+        <button class="btn" id="celebrateBtn">Celebrate Pookie Prakash!</button>
+        <button class="btn" id="funnyBtn">Get a Pookie Joke!</button>
+        
+        <p id="jokeText" style="margin-top: 20px; font-size: 1.3rem; color: #6e45e2; min-height: 60px;"></p>
+    </div>
+
+    <script>
+        // Function to redirect to Tinder
+        function redirectToTinder() {
+            // Create a fun transition effect
+            document.body.style.transition = 'all 1s ease';
+            document.body.style.transform = 'scale(1.5)';
+            document.body.style.opacity = '0';
+            
+            // Redirect after a delay for the animation to complete
+            setTimeout(() => {
+                window.location.href = 'https://tinder.com';
+            }, 800);
+        }
+        
+        // Add event listeners to all Pookie Prakash elements
+        document.querySelectorAll('.highlight, #pookieImage').forEach(element => {
+            element.addEventListener('click', redirectToTinder);
+        });
+        
+        // Highlight animation for Pookie Prakash
+        function highlightPookie() {
+            document.querySelectorAll('.highlight').forEach(el => {
+                el.style.animation = 'highlight 0.5s';
+                setTimeout(() => {
+                    el.style.animation = '';
+                }, 500);
+            });
+        }
+        
+        // Initial highlight
+        setTimeout(highlightPookie, 1000);
+        
+        // Regular highlighting
+        setInterval(highlightPookie, 4000);
+        
+        // Celebration button
+        document.getElementById('celebrateBtn').addEventListener('click', function() {
+            // Create fireworks
+            for (let i = 0; i < 30; i++) {
+                createFirework();
+            }
+            
+            // Add confetti effect
+            confettiEffect();
+            
+            // Highlight the name
+            highlightPookie();
+        });
+        
+        // Funny button
+        const jokes = [
+            "Why did Pookie Prakash bring a ladder to the bar? To reach the high spirits!",
+            "How does Pookie Prakash like their eggs? Fun-side up!",
+            "Why was Pookie Prakash called a superhero? Because they always save the day with laughter!",
+            "What's Pookie Prakash's favorite type of music? Rock 'n' LOL!",
+            "How does Pookie Prakash answer the phone? 'Yellow, this is Pookie speaking!'",
+            "Why did Pookie Prakash become a gardener? Because they had a natural talent for making love bloom!",
+            "What's Pookie Prakash's favorite dating app? Tinder, of course!"
+        ];
+        
+        document.getElementById('funnyBtn').addEventListener('click', function() {
+            const randomJoke = jokes[Math.floor(Math.random() * jokes.length)];
+            document.getElementById('jokeText').textContent = randomJoke;
+            highlightPookie();
+        });
+        
+        // Firework animation
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.classList.add('firework');
+            
+            // Random position
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            firework.style.left = `${x}%`;
+            firework.style.top = `${y}%`;
+            
+            // Random color
+            const colors = ['#ff6b6b', '#6e45e2', '#ffd166', '#06d6a0', '#118ab2'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            firework.style.background = randomColor;
+            firework.style.boxShadow = `0 0 10px ${randomColor}`;
+            
+            document.querySelector('.container').appendChild(firework);
+            
+            // Remove after animation
+            setTimeout(() => {
+                firework.remove();
+            }, 1000);
+        }
+        
+        // Simple confetti effect
+        function confettiEffect() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createFirework();
+                }, i * 50);
+            }
+        }
+        
+        // Add some random animations to decorations
+        const decorations = document.querySelectorAll('.decoration');
+        decorations.forEach((decoration, index) => {
+            decoration.style.animationDelay = `${index * 0.5}s`;
+        });
+    </script>
+</body>
+</html>
